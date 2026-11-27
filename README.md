@@ -45,6 +45,25 @@ If you already use uv, `uv tool install --python 3.14 mistral-vibe` works on any
 
 Once installed, run `vibe` in your project and sign in with your Mistral account or an API key. Type `/help` to see every command.
 
+### Use Mistral with another coding agent
+
+Vibe can expose its configured Mistral provider through an OpenAI-compatible
+endpoint. Start the gateway in a terminal:
+
+```bash
+vibe-mistral-gateway
+```
+
+It reads Vibe's existing configuration and listens on `http://127.0.0.1:7777`
+by default. In your coding agent, set the OpenAI-compatible API base URL to
+`http://127.0.0.1:7777/v1`, use your Mistral API key as the API key, and select
+a model available to your configured Mistral provider. The gateway supports
+`/chat/completions` (including streaming) and `/models`.
+
+Use `--host` and `--port` to change the listening address. The default is
+localhost; binding to another interface makes the gateway reachable from that
+network and requires clients to present the Mistral API key.
+
 <details>
 <summary>Install troubleshooting</summary>
 
